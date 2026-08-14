@@ -11,6 +11,70 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { HOTEL } from "../lib/hotel";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  name: HOTEL.name,
+  description:
+    "A peaceful Himalayan boutique hotel in Chail, Himachal Pradesh with clean rooms, private mountain-view balconies, family-friendly facilities and warm hospitality.",
+  telephone: HOTEL.phone,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Village Dunti, Post Office Chail",
+    addressLocality: HOTEL.locality,
+    addressRegion: HOTEL.region,
+    postalCode: HOTEL.postalCode,
+    addressCountry: "IN",
+  },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: HOTEL.rating,
+    bestRating: "5",
+    worstRating: "1",
+  },
+  amenityFeature: [
+    { "@type": "LocationFeatureSpecification", name: "Free Wi-Fi" },
+    { "@type": "LocationFeatureSpecification", name: "Free Parking" },
+    { "@type": "LocationFeatureSpecification", name: "Restaurant" },
+    { "@type": "LocationFeatureSpecification", name: "Room Service" },
+    { "@type": "LocationFeatureSpecification", name: "Mountain Views" },
+    { "@type": "LocationFeatureSpecification", name: "Family Rooms" },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Is Sharma Hotel Chail family friendly?",
+      acceptedAnswer: { "@type": "Answer", text: "Yes, the property offers family-friendly rooms and facilities." },
+    },
+    {
+      "@type": "Question",
+      name: "Does the hotel have mountain views?",
+      acceptedAnswer: { "@type": "Answer", text: "Yes, selected rooms and balconies offer mountain views." },
+    },
+    {
+      "@type": "Question",
+      name: "Is Wi-Fi available?",
+      acceptedAnswer: { "@type": "Answer", text: "Yes, free Wi-Fi is available throughout the property." },
+    },
+    {
+      "@type": "Question",
+      name: "Is parking available?",
+      acceptedAnswer: { "@type": "Answer", text: "Yes, free private on-site parking is available for guests." },
+    },
+    {
+      "@type": "Question",
+      name: "Is Chail Wildlife Sanctuary nearby?",
+      acceptedAnswer: { "@type": "Answer", text: "Yes, it is approximately 500 metres away from the property." },
+    },
+  ],
+};
 
 function NotFoundComponent() {
   return (
@@ -77,14 +141,40 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      {
+        title:
+          "Sharma Hotel Chail | Mountain View Hotel in Chail, Himachal Pradesh",
+      },
+      {
+        name: "description",
+        content:
+          "Sharma Hotel Chail — a peaceful Himalayan boutique hotel in Chail, Himachal Pradesh. Clean rooms, private mountain-view balconies, family-friendly facilities, free Wi-Fi & parking. Near Chail Wildlife Sanctuary & Chail Palace.",
+      },
+      { name: "author", content: HOTEL.name },
+      {
+        name: "keywords",
+        content:
+          "Sharma Hotel Chail, Hotel in Chail Himachal Pradesh, Best Hotel in Chail, Hotel Near Chail Palace, Hotel Near Chail Wildlife Sanctuary, Mountain View Hotel Chail, Family Hotel in Chail, Hotel With Balcony in Chail",
+      },
+      { property: "og:title", content: "Sharma Hotel Chail | Mountain View Hotel in Chail" },
+      {
+        property: "og:description",
+        content:
+          "Comfortable rooms, private mountain-view balconies and warm hospitality in the hills of Chail, Himachal Pradesh.",
+      },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:site_name", content: HOTEL.name },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      {
+        name: "twitter:title",
+        content: "Sharma Hotel Chail | Mountain View Hotel in Chail",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Comfortable rooms, private mountain-view balconies and warm hospitality in the hills of Chail, Himachal Pradesh.",
+      },
     ],
     links: [
       {
@@ -92,6 +182,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "canonical", href: "https://sharmahotelchail.com/" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -105,6 +202,14 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
       </head>
       <body>
         {children}
