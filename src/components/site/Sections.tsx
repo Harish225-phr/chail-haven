@@ -209,9 +209,7 @@ export function Rooms() {
                 <div className="p-8">
                   <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-                        {room.category} room
-                      </p>
+                      <p className="eyebrow text-primary">{room.category} room</p>
                       <h3 className="mt-1 text-3xl text-primary">{room.name}</h3>
                     </div>
                     <div className="rounded-xl bg-secondary px-4 py-3 sm:text-right">
@@ -390,7 +388,7 @@ export function Attractions() {
             <Reveal key={c.title} delay={i * 0.1}>
               <article className="card-lift flex h-full flex-col justify-between border border-primary/15 bg-primary p-10">
                 <div>
-                  <p className="eyebrow text-gold">{c.distance}</p>
+                  <p className="eyebrow">{c.distance}</p>
                   <h3 className="mt-5 text-4xl text-ivory">{c.title}</h3>
                   <ul className="mt-7 space-y-2">
                     {c.points.map((p) => (

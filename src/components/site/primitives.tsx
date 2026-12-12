@@ -47,7 +47,7 @@ export function SectionHeading({
         tone === "light" && "text-primary-foreground",
       )}
     >
-      <p className={cn("eyebrow", tone === "light" ? "text-gold" : "text-primary")}>{eyebrow}</p>
+      <p className="eyebrow">{eyebrow}</p>
       <h2
         className={cn(
           "mt-4 text-4xl leading-[1.08] sm:text-5xl",

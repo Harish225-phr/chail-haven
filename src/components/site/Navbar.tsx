@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
+import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { HOTEL, defaultEnquiry, telLink } from "@/lib/hotel";
@@ -12,7 +12,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -26,127 +26,115 @@ export function Navbar() {
   }, [pathname]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-      <div className="relative mx-auto max-w-7xl">
-        <motion.div
-          style={{ scaleX: progress }}
-          className="absolute inset-x-6 bottom-0 z-10 h-0.5 origin-left rounded-full bg-gold"
-        />
-        <div
-          className={cn(
-            "flex items-center justify-between rounded-full border px-4 py-3 transition-all duration-300 sm:px-6",
-            scrolled || open
-              ? "border-white bg-white shadow-[0_12px_40px_-24px_rgba(9,36,43,.5)]"
-              : "border-white/75 bg-white/90 shadow-[0_12px_40px_-25px_rgba(9,36,43,.4)] backdrop-blur-xl",
-          )}
-        >
-          <Link to="/" className="shrink-0 leading-tight" aria-label="Sharma Hotel Chail home">
-            <span className="block font-[family-name:var(--font-display)] text-lg tracking-[0.08em] text-primary sm:text-xl">
-              SHARMA HOTEL
-            </span>
-            <span className="block text-[0.57rem] font-semibold tracking-[0.42em] text-gold">
-              CHAIL
-            </span>
-          </Link>
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+        scrolled || open
+          ? "bg-primary/95 backdrop-blur-md shadow-[0_10px_40px_-30px_black]"
+          : "bg-transparent",
+      )}
+    >
+      <motion.div
+        style={{ scaleX: progress }}
+        className="absolute inset-x-0 bottom-0 h-px origin-left bg-gold"
+      />
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-10">
+        <Link to="/" className="leading-tight">
+          <span className="block font-[family-name:var(--font-display)] text-lg tracking-[0.18em] text-ivory sm:text-xl">
+            SHARMA HOTEL
+          </span>
+          <span className="block text-[0.6rem] tracking-[0.5em] text-gold">CHAIL</span>
+        </Link>
 
-          <nav className="hidden items-center gap-4 xl:flex">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                aria-current={pathname === link.href ? "page" : undefined}
-                className={cn(
-                  "rounded-full px-2 py-2 text-[0.66rem] font-semibold uppercase tracking-[0.12em] transition-colors hover:text-gold",
-                  pathname === link.href ? "text-gold" : "text-primary/75",
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="hidden items-center gap-3 lg:flex">
-            <a
-              href={telLink}
-              aria-label={`Call ${HOTEL.name}`}
-              className="flex size-10 items-center justify-center rounded-full text-primary/80 transition-colors hover:bg-secondary hover:text-primary"
+        <nav className="hidden items-center gap-6 lg:flex">
+          {navLinks.map((l) => (
+            <Link
+              key={l.href}
+              to={l.href}
+              className={cn(
+                "text-[0.7rem] uppercase tracking-[0.2em] transition-colors hover:text-gold",
+                pathname === l.href ? "text-gold" : "text-ivory/80",
+              )}
             >
-              <PhoneIcon className="size-4" />
-            </a>
-            <a
-              href="/contact#booking"
-              className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-white transition-all hover:-translate-y-0.5 hover:bg-pine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-            >
-              Book Your Stay
-            </a>
-          </div>
+              {l.label}
+            </Link>
+          ))}
+        </nav>
 
-          <button
-            type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((value) => !value)}
-            className="flex size-10 items-center justify-center rounded-full bg-secondary text-primary transition-colors hover:bg-gold/20 xl:hidden"
+        <div className="hidden lg:block">
+          <a
+            href="/contact#booking"
+            className="inline-flex items-center bg-gold px-6 py-3 text-[0.68rem] font-medium uppercase tracking-[0.22em] text-charcoal transition-colors hover:bg-gold-soft"
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
+            Book Your Stay
+          </a>
         </div>
+
+        <button
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((v) => !v)}
+          className="text-ivory lg:hidden"
+        >
+          {open ? <X className="size-6" /> : <Menu className="size-6" />}
+        </button>
       </div>
 
       <AnimatePresence>
         {open ? (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="fixed inset-x-3 top-[4.8rem] z-40 max-h-[calc(100svh-5.5rem)] overflow-y-auto rounded-3xl bg-primary p-5 shadow-2xl sm:inset-x-5 sm:top-[5.5rem] sm:p-7 xl:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 top-0 z-40 bg-primary pt-20 lg:hidden"
           >
-            <nav className="grid grid-cols-2 gap-2" aria-label="Mobile navigation">
-              {navLinks.map((link, index) => (
+            <nav className="mt-2 flex flex-col gap-1 px-7">
+              {navLinks.map((l, i) => (
                 <motion.div
-                  key={link.href}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.035 * index }}
+                  key={l.href}
+                  initial={{ opacity: 0, x: -18 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.05 * i }}
                 >
                   <Link
-                    to={link.href}
-                    aria-current={pathname === link.href ? "page" : undefined}
+                    to={l.href}
                     className={cn(
-                      "block rounded-2xl border border-white/10 px-4 py-4 text-sm font-medium text-white transition-colors hover:border-gold/60 hover:bg-white/5",
-                      pathname === link.href && "border-gold/70 bg-white/10 text-gold",
+                      "block border-b border-ivory/10 py-4 font-[family-name:var(--font-display)] text-3xl",
+                      pathname === l.href ? "text-gold" : "text-ivory",
                     )}
                   >
-                    {link.label}
+                    {l.label}
                   </Link>
                 </motion.div>
               ))}
             </nav>
-            <a
-              href="/contact#booking"
-              className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-gold px-5 text-xs font-semibold uppercase tracking-[0.14em] text-charcoal transition-colors hover:bg-gold-soft"
-            >
-              Book Your Stay
-            </a>
-            <div className="mt-3 grid grid-cols-2 gap-3">
+            <div className="mt-8 flex flex-col gap-3 px-7">
               <a
-                href={defaultEnquiry}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 text-xs font-medium uppercase tracking-[0.1em] text-white hover:bg-white/10"
+                href="/contact#booking"
+                className="bg-gold py-4 text-center text-[0.7rem] uppercase tracking-[0.24em] text-charcoal"
               >
-                <WhatsAppIcon className="size-4 text-[#25D366]" /> WhatsApp
+                Book Your Stay
               </a>
-              <a
-                href={telLink}
-                className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 text-xs font-medium uppercase tracking-[0.1em] text-white hover:bg-white/10"
-              >
-                <PhoneIcon className="size-4 text-gold" /> Call
-              </a>
+              <div className="grid grid-cols-2 gap-3">
+                <a
+                  href={defaultEnquiry}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 border border-ivory/40 py-3.5 text-[0.7rem] uppercase tracking-[0.2em] text-ivory"
+                >
+                  <WhatsAppIcon className="size-4" /> WhatsApp
+                </a>
+                <a
+                  href={telLink}
+                  className="flex items-center justify-center gap-2 border border-ivory/40 py-3.5 text-[0.7rem] uppercase tracking-[0.2em] text-ivory"
+                >
+                  <PhoneIcon className="size-4" /> Call
+                </a>
+              </div>
+              <p className="pt-2 text-center text-xs tracking-widest text-ivory/50">
+                {HOTEL.phoneDisplay}
+              </p>
             </div>
-            <p className="mt-4 text-center text-xs tracking-wide text-white/65">
-              {HOTEL.phoneDisplay}
-            </p>
           </motion.div>
         ) : null}
       </AnimatePresence>
