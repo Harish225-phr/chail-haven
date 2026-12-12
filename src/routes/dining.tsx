@@ -39,7 +39,7 @@ function DiningPage() {
         image={restaurantHall}
         imageAlt="Wood-panelled restaurant hall at Sharma Hotel Chail"
       >
-        <GoldButton href="#booking">Book Your Stay</GoldButton>
+        <GoldButton href="/contact#booking">Book Your Stay</GoldButton>
         <OutlineButton href={`https://wa.me/${HOTEL.whatsapp}`} target="_blank" tone="light">
           Ask About the Menu
         </OutlineButton>

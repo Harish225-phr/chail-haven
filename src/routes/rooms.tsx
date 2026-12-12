@@ -40,7 +40,7 @@ function RoomsPage() {
         image={roomDeluxe}
         imageAlt="Spacious mountain-view room with private balcony at Sharma Hotel Chail"
       >
-        <GoldButton href="#booking">Check Availability</GoldButton>
+        <GoldButton href="/contact#booking">Check Availability</GoldButton>
         <OutlineButton href={`https://wa.me/${HOTEL.whatsapp}`} target="_blank" tone="light">
           WhatsApp Us
         </OutlineButton>

@@ -39,7 +39,7 @@ function AboutPage() {
         image={exterior}
         imageAlt="Exterior of Sharma Hotel Chail with balcony rooms in Chail, Himachal Pradesh"
       >
-        <GoldButton href="#booking">Book Your Stay</GoldButton>
+        <GoldButton href="/contact#booking">Book Your Stay</GoldButton>
         <OutlineButton
           href={`https://wa.me/${HOTEL.whatsapp}`}
           target="_blank"

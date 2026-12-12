@@ -38,7 +38,7 @@ function ChailPage() {
         image={mountainHotel}
         imageAlt="Chail Palace and Himalayan hillside near Sharma Hotel Chail"
       >
-        <GoldButton href="#booking">Book Your Stay</GoldButton>
+        <GoldButton href="/contact#booking">Book Your Stay</GoldButton>
         <OutlineButton href={HOTEL.mapsDirections} target="_blank" tone="light">
           Get Directions
         </OutlineButton>
