@@ -20,6 +20,7 @@ const structuredData = {
   name: HOTEL.name,
   url: "https://sharmahotelchail.com/",
   image: `https://sharmahotelchail.com${mountainHotel}`,
+  priceRange: "₹1,800–₹3,200 per room per night",
   description:
     "A peaceful Himalayan boutique hotel in Chail, Himachal Pradesh with clean rooms, private mountain-view balconies, family-friendly facilities and warm hospitality.",
   telephone: HOTEL.phone,
@@ -89,6 +90,14 @@ const faqSchema = {
       acceptedAnswer: {
         "@type": "Answer",
         text: "Yes, it is approximately 500 metres away from the property.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What are the room prices per night?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Standard Cosy Double rooms are ₹1,800–₹2,500 per room per night. Deluxe Balcony Mountain-View rooms are ₹2,500–₹3,200 per room per night. Please message us on WhatsApp for Family Room and Premium Valley-View rates.",
       },
     },
   ],

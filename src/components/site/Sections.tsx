@@ -143,6 +143,10 @@ const rooms = [
     image: roomDeluxe,
     alt: "Spacious mountain-view room with private balcony at Sharma Hotel Chail",
     name: "Balcony Mountain-View Room",
+    category: "Deluxe",
+    price: "₹2,500–₹3,200",
+    priceNote: "Per room · per night",
+    priceOnRequest: false,
     text: "A bright, spacious room opening onto a private balcony with views over the Chail hills.",
     features: ["Private balcony", "Mountain view", "Private bathroom", "Room service"],
   },
@@ -150,6 +154,10 @@ const rooms = [
     image: roomFamily,
     alt: "Family room with flat-screen TV and balcony access at Sharma Hotel Chail",
     name: "Family Room",
+    category: "Family",
+    price: "Ask for price",
+    priceNote: "Message us for the current rate",
+    priceOnRequest: true,
     text: "Comfortable space for families and groups, with a flat-screen TV and balcony access.",
     features: ["Flat-screen TV", "Family friendly", "Private bathroom", "Balcony access"],
   },
@@ -157,6 +165,10 @@ const rooms = [
     image: roomValleyView,
     alt: "Room with seating area and valley-facing balcony near Chail Palace",
     name: "Premium Valley-View Room",
+    category: "Premium",
+    price: "Ask for price",
+    priceNote: "Message us for the current rate",
+    priceOnRequest: true,
     text: "A calm retreat with a seating corner and a valley-facing balcony for slow mountain mornings.",
     features: ["Seating area", "Valley view", "Work desk", "Room service"],
   },
@@ -164,6 +176,10 @@ const rooms = [
     image: roomBalcony,
     alt: "Cosy double room with garden and forest view at Sharma Hotel Chail",
     name: "Cosy Double Room",
+    category: "Standard",
+    price: "₹1,800–₹2,500",
+    priceNote: "Per room · per night",
+    priceOnRequest: false,
     text: "A simple, well-kept double room framed by pine and forest greenery outside the window.",
     features: ["Forest view", "Private bathroom", "Work desk", "Free Wi-Fi"],
   },
@@ -191,7 +207,26 @@ export function Rooms() {
                   />
                 </div>
                 <div className="p-8">
-                  <h3 className="text-3xl text-primary">{room.name}</h3>
+                  <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                        {room.category} room
+                      </p>
+                      <h3 className="mt-1 text-3xl text-primary">{room.name}</h3>
+                    </div>
+                    <div className="rounded-xl bg-secondary px-4 py-3 sm:text-right">
+                      <p
+                        className={
+                          room.priceOnRequest
+                            ? "text-sm font-semibold text-primary"
+                            : "text-lg font-semibold leading-tight text-primary"
+                        }
+                      >
+                        {room.price}
+                      </p>
+                      <p className="mt-1 text-xs text-muted-foreground">{room.priceNote}</p>
+                    </div>
+                  </div>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{room.text}</p>
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {room.features.map((f) => (
@@ -209,12 +244,14 @@ export function Rooms() {
                     </GoldButton>
                     <OutlineButton
                       href={waLink(
-                        `Hello ${HOTEL.name}, I would like to enquire about the ${room.name}.`,
+                        room.priceOnRequest
+                          ? `Hello ${HOTEL.name}, please share the current price for the ${room.name}.`
+                          : `Hello ${HOTEL.name}, I would like to enquire about the ${room.name}.`,
                       )}
                       target="_blank"
                       className="px-5 py-3"
                     >
-                      WhatsApp
+                      {room.priceOnRequest ? "Ask price" : "WhatsApp"}
                     </OutlineButton>
                     <OutlineButton href={telLink} className="px-5 py-3">
                       Call Now

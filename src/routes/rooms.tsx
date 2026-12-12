@@ -16,7 +16,7 @@ export const Route = createFileRoute("/rooms")({
       {
         name: "description",
         content:
-          "Rooms in Chail with private balconies and mountain views — balcony rooms, family rooms, premium valley-view rooms and cosy doubles at Sharma Hotel Chail, Himachal Pradesh.",
+          "Compare rooms at Sharma Hotel Chail: Standard Cosy Double ₹1,800–₹2,500 and Deluxe Balcony Mountain-View ₹2,500–₹3,200 per room per night. Ask us for Family and Premium Valley-View rates.",
       },
       { property: "og:title", content: "Rooms & Suites | Sharma Hotel Chail" },
       {

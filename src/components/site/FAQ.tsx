@@ -36,6 +36,10 @@ const faqs = [
     q: "Is Chail Palace nearby?",
     a: "Yes, Chail Palace is within a short walking distance from the hotel.",
   },
+  {
+    q: "What are the room prices per night?",
+    a: "Standard Cosy Double rooms are ₹1,800–₹2,500 per room per night. Deluxe Balcony Mountain-View rooms are ₹2,500–₹3,200 per room per night. Please message us on WhatsApp for Family Room and Premium Valley-View rates.",
+  },
 ];
 
 export function FAQ() {
