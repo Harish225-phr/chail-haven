@@ -39,11 +39,18 @@ export function Navbar() {
         className="absolute inset-x-0 bottom-0 h-px origin-left bg-gold"
       />
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-10">
-        <Link to="/" className="leading-tight">
-          <span className="block font-[family-name:var(--font-display)] text-lg tracking-[0.18em] text-ivory sm:text-xl">
-            SHARMA HOTEL
-          </span>
-          <span className="block text-[0.6rem] tracking-[0.5em] text-gold">CHAIL</span>
+        <Link to="/" className="flex items-center gap-3 leading-tight">
+          <img
+            src="/favicon.png"
+            alt={HOTEL.name}
+            className="size-13 rounded-full object-cover sm:size-14"
+          />
+          <div>
+            <span className="block font-['Playfair_Display',serif] text-lg font-semibold tracking-[0.14em] text-ivory sm:text-xl">
+              SHARMA HOTEL
+            </span>
+            <span className="block text-[0.65rem] font-medium tracking-[0.45em] text-gold">CHAIL</span>
+          </div>
         </Link>
 
         <nav className="hidden items-center gap-6 lg:flex">

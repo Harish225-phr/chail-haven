@@ -8,6 +8,10 @@ import roomBalcony from "@/assets/room-balcony.png";
 import diningArea from "@/assets/dining-area.png";
 import roomValleyView from "@/assets/room-valley-view.png";
 import terraceView from "@/assets/terrace-view.png";
+import banner1 from "@/assets/banner1.png";
+import banner2 from "@/assets/banner2.png";
+import banner3 from "@/assets/banner3.png";
+import dinning from "@/assets/dinning.png";
 
 const shots = [
   { src: exterior, alt: "Sharma Hotel Chail Inn building exterior with balconies" },
@@ -19,6 +23,10 @@ const shots = [
   { src: diningArea, alt: "Restaurant seating with green velvet chairs" },
   { src: roomValleyView, alt: "Room with balcony access and mountain views" },
   { src: terraceView, alt: "Open-air terrace with panoramic Himalayan valley views" },
+  { src: banner1, alt: "Scenic mountain views around Sharma Hotel Chail" },
+  { src: banner2, alt: "Peaceful pine forest and valley landscape in Chail" },
+  { src: banner3, alt: "Himalayan hill station backdrop near Sharma Hotel Chail" },
+  { src: dinning, alt: "Warm indoor dining setting at Sharma Hotel Chail" },
 ];
 
 export function Gallery() {
