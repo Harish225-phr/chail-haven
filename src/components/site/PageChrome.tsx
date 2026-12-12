@@ -43,7 +43,7 @@ export function PageHero({
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.15 }}
-          className="eyebrow"
+          className="eyebrow text-gold"
         >
           {eyebrow}
         </motion.p>

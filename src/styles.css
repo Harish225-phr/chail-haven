@@ -6,7 +6,7 @@
 
 /*
  * Sharma Hotel Chail — Himalayan boutique design system.
- * Deep forest green + warm ivory + muted gold.
+ * Alpine teal + soft mist + warm persimmon.
  */
 
 @theme inline {
@@ -50,67 +50,67 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   --radius: 1rem;
   --background: oklch(0.985 0.012 88);
-  --foreground: oklch(0.24 0.03 155);
+  --foreground: oklch(0.22 0.035 220);
   --card: oklch(0.999 0.003 88);
-  --card-foreground: oklch(0.24 0.03 155);
+  --card-foreground: oklch(0.22 0.035 220);
   --popover: oklch(0.999 0.003 88);
-  --popover-foreground: oklch(0.24 0.03 155);
-  --primary: oklch(0.31 0.052 155);
+  --popover-foreground: oklch(0.22 0.035 220);
+  --primary: oklch(0.29 0.075 215);
   --primary-foreground: oklch(0.975 0.012 92);
-  --secondary: oklch(0.955 0.02 90);
-  --secondary-foreground: oklch(0.31 0.052 155);
-  --muted: oklch(0.955 0.016 92);
-  --muted-foreground: oklch(0.49 0.02 140);
-  --accent: oklch(0.72 0.09 82);
-  --accent-foreground: oklch(0.22 0.03 155);
+  --secondary: oklch(0.935 0.035 190);
+  --secondary-foreground: oklch(0.29 0.075 215);
+  --muted: oklch(0.95 0.018 215);
+  --muted-foreground: oklch(0.46 0.035 220);
+  --accent: oklch(0.68 0.16 43);
+  --accent-foreground: oklch(0.2 0.035 220);
   --destructive: oklch(0.55 0.19 27);
   --destructive-foreground: oklch(0.98 0.005 92);
-  --border: oklch(0.91 0.018 86);
-  --input: oklch(0.91 0.018 86);
-  --ring: oklch(0.72 0.09 82);
-  --gold: oklch(0.77 0.1 78);
-  --gold-soft: oklch(0.88 0.06 84);
-  --pine: oklch(0.38 0.06 152);
-  --charcoal: oklch(0.22 0.02 150);
+  --border: oklch(0.9 0.025 195);
+  --input: oklch(0.9 0.025 195);
+  --ring: oklch(0.62 0.15 43);
+  --gold: oklch(0.68 0.16 43);
+  --gold-soft: oklch(0.9 0.07 78);
+  --pine: oklch(0.36 0.09 205);
+  --charcoal: oklch(0.18 0.04 220);
   --ivory: oklch(0.975 0.014 92);
   --stone-soft: oklch(0.92 0.01 96);
   --sidebar: oklch(0.975 0.012 92);
-  --sidebar-foreground: oklch(0.24 0.03 155);
-  --sidebar-primary: oklch(0.31 0.052 155);
+  --sidebar-foreground: oklch(0.22 0.035 220);
+  --sidebar-primary: oklch(0.29 0.075 215);
   --sidebar-primary-foreground: oklch(0.975 0.012 92);
   --sidebar-accent: oklch(0.945 0.016 92);
-  --sidebar-accent-foreground: oklch(0.31 0.052 155);
-  --sidebar-border: oklch(0.9 0.014 96);
-  --sidebar-ring: oklch(0.72 0.09 82);
-  --shadow-soft: 0 18px 50px -24px oklch(0.24 0.03 155 / 0.35);
-  --shadow-lift: 0 32px 70px -30px oklch(0.24 0.03 155 / 0.45);
+  --sidebar-accent-foreground: oklch(0.29 0.075 215);
+  --sidebar-border: oklch(0.9 0.025 195);
+  --sidebar-ring: oklch(0.62 0.15 43);
+  --shadow-soft: 0 18px 50px -24px oklch(0.2 0.05 220 / 0.3);
+  --shadow-lift: 0 32px 70px -30px oklch(0.2 0.05 220 / 0.4);
 }
 
 .dark {
-  --background: oklch(0.19 0.022 155);
+  --background: oklch(0.19 0.03 220);
   --foreground: oklch(0.96 0.01 92);
-  --card: oklch(0.24 0.028 155);
+  --card: oklch(0.24 0.04 220);
   --card-foreground: oklch(0.96 0.01 92);
-  --popover: oklch(0.24 0.028 155);
+  --popover: oklch(0.24 0.04 220);
   --popover-foreground: oklch(0.96 0.01 92);
   --primary: oklch(0.9 0.05 86);
   --primary-foreground: oklch(0.22 0.03 155);
-  --secondary: oklch(0.28 0.03 155);
+  --secondary: oklch(0.29 0.04 215);
   --secondary-foreground: oklch(0.96 0.01 92);
-  --muted: oklch(0.28 0.03 155);
+  --muted: oklch(0.29 0.04 215);
   --muted-foreground: oklch(0.75 0.02 96);
-  --accent: oklch(0.74 0.095 82);
+  --accent: oklch(0.72 0.16 43);
   --accent-foreground: oklch(0.2 0.02 155);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.74 0.095 82);
+  --ring: oklch(0.72 0.16 43);
   --sidebar: oklch(0.24 0.028 155);
   --sidebar-foreground: oklch(0.96 0.01 92);
   --sidebar-primary: oklch(0.74 0.095 82);
@@ -155,7 +155,6 @@
   font-size: 0.7rem;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--color-gold);
 }
 
 @utility hairline {

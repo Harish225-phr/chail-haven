@@ -353,7 +353,7 @@ export function Attractions() {
             <Reveal key={c.title} delay={i * 0.1}>
               <article className="card-lift flex h-full flex-col justify-between border border-primary/15 bg-primary p-10">
                 <div>
-                  <p className="eyebrow">{c.distance}</p>
+                  <p className="eyebrow text-gold">{c.distance}</p>
                   <h3 className="mt-5 text-4xl text-ivory">{c.title}</h3>
                   <ul className="mt-7 space-y-2">
                     {c.points.map((p) => (
