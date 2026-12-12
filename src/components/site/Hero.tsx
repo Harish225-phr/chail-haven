@@ -30,18 +30,18 @@ export function Hero() {
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 max-w-3xl text-[2.6rem] leading-[1.05] text-ivory sm:text-6xl lg:text-7xl"
+          className="mt-6 max-w-3xl text-[2.6rem] leading-[1.02] text-ivory sm:text-6xl lg:text-7xl"
         >
-          Your Peaceful Escape in the Hills of Chail.
+          Your Mountain Escape in Chail.
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
-          className="mt-7 max-w-xl text-base leading-relaxed text-ivory/80"
+          className="mt-7 max-w-xl text-base leading-relaxed text-ivory/90 sm:text-lg"
         >
-          Comfortable rooms, private mountain-view balconies and warm hospitality surrounded by the
-          beauty of Chail, Himachal Pradesh.
+          Slow mornings, warm hospitality and comfortable rooms with private balconies and views
+          across the hills of Himachal Pradesh.
         </motion.p>
 
         <motion.div
@@ -52,7 +52,7 @@ export function Hero() {
         >
           <a
             href="#booking"
-            className="inline-flex items-center bg-gold px-8 py-4 text-[0.7rem] font-medium uppercase tracking-[0.24em] text-charcoal transition-colors hover:bg-gold-soft"
+            className="inline-flex min-h-12 items-center rounded-full bg-gold px-8 py-4 text-[0.7rem] font-medium uppercase tracking-[0.16em] text-charcoal shadow-lg transition-all hover:-translate-y-0.5 hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
             Book Your Stay
           </a>
@@ -60,13 +60,13 @@ export function Hero() {
             href={defaultEnquiry}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-ivory/45 px-8 py-4 text-[0.7rem] uppercase tracking-[0.24em] text-ivory transition-colors hover:bg-ivory hover:text-charcoal"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-ivory/55 px-8 py-4 text-[0.7rem] uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-ivory hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
             <WhatsAppIcon className="size-4" /> WhatsApp Us
           </a>
           <a
             href={telLink}
-            className="inline-flex items-center gap-2 border border-ivory/45 px-8 py-4 text-[0.7rem] uppercase tracking-[0.24em] text-ivory transition-colors hover:bg-ivory hover:text-charcoal"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-ivory/55 px-8 py-4 text-[0.7rem] uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-ivory hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
             <PhoneIcon className="size-4" /> Call Now
           </a>

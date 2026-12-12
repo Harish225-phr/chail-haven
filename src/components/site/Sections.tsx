@@ -92,9 +92,21 @@ export function Welcome() {
 }
 
 const highlights = [
-  { icon: Star, title: "4.9 Guest Rating", text: "Highly appreciated for cleanliness and hospitality." },
-  { icon: Mountain, title: "Mountain Views", text: "Beautiful Himalayan views from selected rooms and balconies." },
-  { icon: Users, title: "Family Rooms", text: "Comfortable accommodation for families and groups." },
+  {
+    icon: Star,
+    title: "4.9 Guest Rating",
+    text: "Highly appreciated for cleanliness and hospitality.",
+  },
+  {
+    icon: Mountain,
+    title: "Mountain Views",
+    text: "Beautiful Himalayan views from selected rooms and balconies.",
+  },
+  {
+    icon: Users,
+    title: "Family Rooms",
+    text: "Comfortable accommodation for families and groups.",
+  },
   { icon: MapPin, title: "Prime Chail Location", text: "Close to Chail's major attractions." },
   { icon: Wifi, title: "Free Wi-Fi", text: "Stay connected throughout your visit." },
   { icon: CarFront, title: "Free Parking", text: "Convenient on-site private parking." },
@@ -291,8 +303,16 @@ export function ChailStory() {
         <Reveal delay={0.1}>
           <div className="grid gap-5 sm:grid-cols-2">
             {[
-              { icon: Trees, t: "Pine Forests", d: "Deodar and pine trails right on the doorstep." },
-              { icon: Mountain, t: "Mountain Landscapes", d: "Layered ridgelines in every direction." },
+              {
+                icon: Trees,
+                t: "Pine Forests",
+                d: "Deodar and pine trails right on the doorstep.",
+              },
+              {
+                icon: Mountain,
+                t: "Mountain Landscapes",
+                d: "Layered ridgelines in every direction.",
+              },
               { icon: RouteIcon, t: "Peaceful Walks", d: "Quiet roads made for morning strolls." },
               { icon: Sparkles, t: "Local Culture", d: "Himachali warmth, food and craft." },
               { icon: Bird, t: "Wildlife", d: "Birdlife and forest fauna close by." },
@@ -327,11 +347,7 @@ export function Attractions() {
   return (
     <section className="bg-background py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
-        <SectionHeading
-          eyebrow="Nearby"
-          title="Attractions Within Reach."
-          align="center"
-        />
+        <SectionHeading eyebrow="Nearby" title="Attractions Within Reach." align="center" />
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {cards.map((c, i) => (
             <Reveal key={c.title} delay={i * 0.1}>
@@ -462,9 +478,21 @@ export function Facilities() {
 
 export function WhyStay() {
   const blocks = [
-    { icon: Sparkles, t: "Clean & Comfortable", d: "Well-maintained rooms designed for a relaxing stay." },
-    { icon: Mountain, t: "Scenic Views", d: "Beautiful mountain scenery surrounding the property." },
-    { icon: HeartHandshake, t: "Friendly Hospitality", d: "Polite and helpful staff, always close at hand." },
+    {
+      icon: Sparkles,
+      t: "Clean & Comfortable",
+      d: "Well-maintained rooms designed for a relaxing stay.",
+    },
+    {
+      icon: Mountain,
+      t: "Scenic Views",
+      d: "Beautiful mountain scenery surrounding the property.",
+    },
+    {
+      icon: HeartHandshake,
+      t: "Friendly Hospitality",
+      d: "Polite and helpful staff, always close at hand.",
+    },
     { icon: Users, t: "Family Friendly", d: "A comfortable, safe environment for families." },
     { icon: MapPin, t: "Convenient Location", d: "Easy access to Chail's best-known attractions." },
     { icon: CarFront, t: "Easy Arrival", d: "Private on-site parking for road travellers." },

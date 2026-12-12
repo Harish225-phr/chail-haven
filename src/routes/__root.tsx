@@ -12,11 +12,14 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { HOTEL } from "../lib/hotel";
+import mountainHotel from "@/assets/mountain-hotel.png";
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "LodgingBusiness",
   name: HOTEL.name,
+  url: "https://sharmahotelchail.com/",
+  image: `https://sharmahotelchail.com${mountainHotel}`,
   description:
     "A peaceful Himalayan boutique hotel in Chail, Himachal Pradesh with clean rooms, private mountain-view balconies, family-friendly facilities and warm hospitality.",
   telephone: HOTEL.phone,
@@ -51,27 +54,42 @@ const faqSchema = {
     {
       "@type": "Question",
       name: "Is Sharma Hotel Chail family friendly?",
-      acceptedAnswer: { "@type": "Answer", text: "Yes, the property offers family-friendly rooms and facilities." },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, the property offers family-friendly rooms and facilities.",
+      },
     },
     {
       "@type": "Question",
       name: "Does the hotel have mountain views?",
-      acceptedAnswer: { "@type": "Answer", text: "Yes, selected rooms and balconies offer mountain views." },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, selected rooms and balconies offer mountain views.",
+      },
     },
     {
       "@type": "Question",
       name: "Is Wi-Fi available?",
-      acceptedAnswer: { "@type": "Answer", text: "Yes, free Wi-Fi is available throughout the property." },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, free Wi-Fi is available throughout the property.",
+      },
     },
     {
       "@type": "Question",
       name: "Is parking available?",
-      acceptedAnswer: { "@type": "Answer", text: "Yes, free private on-site parking is available for guests." },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, free private on-site parking is available for guests.",
+      },
     },
     {
       "@type": "Question",
       name: "Is Chail Wildlife Sanctuary nearby?",
-      acceptedAnswer: { "@type": "Answer", text: "Yes, it is approximately 500 metres away from the property." },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, it is approximately 500 metres away from the property.",
+      },
     },
   ],
 };
@@ -142,8 +160,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title:
-          "Sharma Hotel Chail | Mountain View Hotel in Chail, Himachal Pradesh",
+        title: "Sharma Hotel Chail | Mountain View Hotel in Chail, Himachal Pradesh",
       },
       {
         name: "description",
@@ -163,6 +180,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Comfortable rooms, private mountain-view balconies and warm hospitality in the hills of Chail, Himachal Pradesh.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: `https://sharmahotelchail.com${mountainHotel}` },
       { property: "og:locale", content: "en_IN" },
       { property: "og:site_name", content: HOTEL.name },
       { name: "twitter:card", content: "summary_large_image" },
@@ -182,7 +200,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "canonical", href: "https://sharmahotelchail.com/" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

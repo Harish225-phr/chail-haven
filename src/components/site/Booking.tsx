@@ -93,7 +93,10 @@ export function Booking() {
           </Reveal>
           <Reveal delay={0.25}>
             <div className="mt-10">
-              <OutlineButton href={waLink(`Hello ${HOTEL.name}, I have a question about my stay.`)} target="_blank">
+              <OutlineButton
+                href={waLink(`Hello ${HOTEL.name}, I have a question about my stay.`)}
+                target="_blank"
+              >
                 <MessageCircle className="size-3.5" /> Chat on WhatsApp
               </OutlineButton>
             </div>

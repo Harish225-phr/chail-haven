@@ -71,7 +71,7 @@ export function SectionHeading({
 }
 
 const base =
-  "inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[0.7rem] font-medium uppercase tracking-[0.22em] transition-all duration-300";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[0.7rem] font-medium uppercase tracking-[0.16em] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold";
 
 export function GoldButton({
   href,
@@ -128,7 +128,13 @@ export function OutlineButton({
   );
 }
 
-export function ContactActions({ tone = "dark", context }: { tone?: "dark" | "light"; context?: string }) {
+export function ContactActions({
+  tone = "dark",
+  context,
+}: {
+  tone?: "dark" | "light";
+  context?: string;
+}) {
   const wa = context
     ? `https://wa.me/${HOTEL.whatsapp}?text=${encodeURIComponent(
         `Hello ${HOTEL.name}, I would like to enquire about ${context}.`,
