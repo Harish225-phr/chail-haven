@@ -81,8 +81,8 @@ export function Welcome() {
           </Reveal>
           <Reveal delay={0.25}>
             <div className="mt-10 flex flex-wrap gap-3">
-              <GoldButton href="#rooms">Discover Our Hotel</GoldButton>
-              <OutlineButton href="#booking">Check Availability</OutlineButton>
+              <GoldButton href="/rooms">Discover Our Hotel</GoldButton>
+              <OutlineButton href="/contact#booking">Check Availability</OutlineButton>
             </div>
           </Reveal>
         </div>
@@ -192,7 +192,7 @@ export function Rooms() {
                     ))}
                   </ul>
                   <div className="mt-7 flex flex-wrap gap-3">
-                    <GoldButton href="#booking" className="px-5 py-3">
+                    <GoldButton href="/contact#booking" className="px-5 py-3">
                       Book This Room
                     </GoldButton>
                     <OutlineButton

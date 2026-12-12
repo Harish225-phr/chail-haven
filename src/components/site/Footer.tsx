@@ -1,16 +1,8 @@
-import { Phone, MessageCircle, MapPin } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { MapPin } from "lucide-react";
 import { HOTEL, telLink, defaultEnquiry, waLink } from "@/lib/hotel";
-
-const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Rooms", href: "#rooms" },
-  { label: "Dining", href: "#dining" },
-  { label: "Facilities", href: "#facilities" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Chail", href: "#chail" },
-  { label: "Contact", href: "#contact" },
-];
+import { navLinks } from "./nav-links";
+import { WhatsAppIcon, PhoneIcon } from "./brand-icons";
 
 export function Footer() {
   return (
@@ -29,17 +21,19 @@ export function Footer() {
             <div className="mt-6 flex gap-3">
               <a
                 href={telLink}
+                aria-label={`Call ${HOTEL.name}`}
                 className="flex size-10 items-center justify-center border border-ivory/25 text-ivory transition-colors hover:bg-gold hover:text-charcoal hover:border-gold"
               >
-                <Phone className="size-4" />
+                <PhoneIcon className="size-4" />
               </a>
               <a
                 href={defaultEnquiry}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Chat with us on WhatsApp"
                 className="flex size-10 items-center justify-center border border-ivory/25 text-ivory transition-colors hover:bg-gold hover:text-charcoal hover:border-gold"
               >
-                <MessageCircle className="size-4" />
+                <WhatsAppIcon className="size-4" />
               </a>
             </div>
           </div>
@@ -49,12 +43,12 @@ export function Footer() {
             <ul className="mt-5 grid grid-cols-2 gap-y-3">
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <a
-                    href={l.href}
+                  <Link
+                    to={l.href}
                     className="text-sm text-ivory/70 transition-colors hover:text-gold"
                   >
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -72,7 +66,7 @@ export function Footer() {
                   href={telLink}
                   className="flex items-center gap-3 text-sm text-ivory/70 transition-colors hover:text-gold"
                 >
-                  <Phone className="size-4 shrink-0 text-gold" strokeWidth={1.3} />
+                  <PhoneIcon className="size-4 shrink-0 text-gold" />
                   {HOTEL.phoneDisplay}
                 </a>
               </li>
@@ -83,7 +77,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 text-sm text-ivory/70 transition-colors hover:text-gold"
                 >
-                  <MessageCircle className="size-4 shrink-0 text-gold" strokeWidth={1.3} />
+                  <WhatsAppIcon className="size-4 shrink-0 text-gold" />
                   WhatsApp Us
                 </a>
               </li>

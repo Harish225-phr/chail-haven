@@ -1,7 +1,8 @@
 import { motion } from "motion/react";
-import { Phone, MessageCircle, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import mountainHotel from "@/assets/mountain-hotel.png";
 import { defaultEnquiry, telLink } from "@/lib/hotel";
+import { WhatsAppIcon, PhoneIcon } from "./brand-icons";
 
 export function Hero() {
   return (
@@ -61,13 +62,13 @@ export function Hero() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 border border-ivory/45 px-8 py-4 text-[0.7rem] uppercase tracking-[0.24em] text-ivory transition-colors hover:bg-ivory hover:text-charcoal"
           >
-            <MessageCircle className="size-4" /> WhatsApp Us
+            <WhatsAppIcon className="size-4" /> WhatsApp Us
           </a>
           <a
             href={telLink}
             className="inline-flex items-center gap-2 border border-ivory/45 px-8 py-4 text-[0.7rem] uppercase tracking-[0.24em] text-ivory transition-colors hover:bg-ivory hover:text-charcoal"
           >
-            <Phone className="size-4" /> Call Now
+            <PhoneIcon className="size-4" /> Call Now
           </a>
         </motion.div>
       </div>

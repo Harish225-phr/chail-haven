@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
-import { Phone, MessageCircle } from "lucide-react";
 import { HOTEL, defaultEnquiry, telLink } from "@/lib/hotel";
+import { WhatsAppIcon, PhoneIcon } from "./brand-icons";
 import { cn } from "@/lib/utils";
 
 export function Reveal({
@@ -136,12 +136,12 @@ export function ContactActions({ tone = "dark", context }: { tone?: "dark" | "li
     : defaultEnquiry;
   return (
     <div className="flex flex-wrap gap-3">
-      <GoldButton href="#booking">Book Your Stay</GoldButton>
+      <GoldButton href="/contact#booking">Book Your Stay</GoldButton>
       <OutlineButton href={wa} target="_blank" tone={tone}>
-        <MessageCircle className="size-3.5" /> WhatsApp
+        <WhatsAppIcon className="size-3.5" /> WhatsApp
       </OutlineButton>
       <OutlineButton href={telLink} tone={tone}>
-        <Phone className="size-3.5" /> Call Now
+        <PhoneIcon className="size-3.5" /> Call Now
       </OutlineButton>
     </div>
   );

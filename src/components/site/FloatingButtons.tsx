@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Phone, MessageCircle, Calendar } from "lucide-react";
+import { Calendar } from "lucide-react";
 import { telLink, defaultEnquiry } from "@/lib/hotel";
+import { WhatsAppIcon, PhoneIcon } from "./brand-icons";
 
 export function FloatingButtons() {
   const [show, setShow] = useState(false);
@@ -28,7 +29,7 @@ export function FloatingButtons() {
             exit={{ opacity: 0, scale: 0.8 }}
             className="fixed bottom-6 right-6 z-40 flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110"
           >
-            <MessageCircle className="size-6" />
+            <WhatsAppIcon className="size-7" />
           </motion.a>
         ) : null}
       </AnimatePresence>
@@ -39,7 +40,7 @@ export function FloatingButtons() {
           href={telLink}
           className="flex flex-col items-center gap-1 py-3 text-xs text-primary transition-colors hover:text-gold"
         >
-          <Phone className="size-5 text-gold" strokeWidth={1.3} />
+          <PhoneIcon className="size-5 text-gold" />
           Call
         </a>
         <a
@@ -48,11 +49,11 @@ export function FloatingButtons() {
           rel="noopener noreferrer"
           className="flex flex-col items-center gap-1 border-x border-border py-3 text-xs text-primary transition-colors hover:text-gold"
         >
-          <MessageCircle className="size-5 text-gold" strokeWidth={1.3} />
+          <WhatsAppIcon className="size-5 text-gold" />
           WhatsApp
         </a>
         <a
-          href="#booking"
+          href="/contact#booking"
           className="flex flex-col items-center gap-1 py-3 text-xs text-charcoal transition-colors hover:bg-gold-soft"
         >
           <Calendar className="size-5 text-gold" strokeWidth={1.3} />
